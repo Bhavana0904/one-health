@@ -1,0 +1,184 @@
+/* ONE HEALTH - Custom Styles */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --success-gradient: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    --medical-blue: #667eea;
+    --medical-purple: #764ba2;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.medical-gradient {
+    background: var(--primary-gradient);
+}
+
+.success-gradient {
+    background: var(--success-gradient);
+}
+
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.form-control:focus {
+    border-color: var(--medical-blue);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.sidebar {
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.timeline-item {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+    background-color: #f1f3f5;
+    transform: translateX(5px);
+}
+
+.patient-info-card {
+    background: var(--success-gradient);
+    color: white;
+}
+
+.patient-info-card .card-body {
+    padding: 1.5rem;
+}
+
+.patient-info-card h5 {
+    color: white;
+}
+
+.patient-info-card p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.patient-info-card strong {
+    color: white;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--medical-blue);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Print styles */
+@media print {
+    .sidebar,
+    .btn-toolbar,
+    .d-flex.justify-content-between .btn-toolbar,
+    .no-print {
+        display: none !important;
+    }
+    
+    .col-md-9.ms-sm-auto.col-lg-10.px-md-4 {
+        margin-left: 0 !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #dee2e6 !important;
+    }
+    
+    .timeline-item {
+        break-inside: avoid;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+    }
+    
+    .timeline-item {
+        margin-left: 10px;
+        padding-left: 15px;
+    }
+    
+    .hero-section .row {
+        text-align: center;
+    }
+    
+    .hero-section .card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animation for alerts */
+.alert {
+    animation: slideInDown 0.5s ease;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--medical-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--medical-purple);
+}
+
+/* Focus states for accessibility */
+.btn:focus,
+.form-control:focus,
+.nav-link:focus {
+    outline: 2px solid var(--medical-blue);
+    outline-offset: 2px;
+}

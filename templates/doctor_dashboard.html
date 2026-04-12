@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | ONE HEALTH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .medical-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+        }
+        .timeline-item {
+            border-left: 3px solid #667eea;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        .timeline-date {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+        .patient-info-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-heartbeat fa-3x text-white mb-2"></i>
+                        <h5 class="text-white">ONE HEALTH</h5>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link text-white active" href="{{ url_for('doctor_dashboard') }}">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="{{ url_for('logout') }}">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="mt-4 px-3">
+                        <div class="text-white">
+                            <small>Signed in as:</small><br>
+                            <strong>{{ current_user.name }}</strong><br>
+                            <small>{{ current_user.email }}</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Doctor Dashboard</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <span class="text-muted">
+                            <i class="fas fa-user-md me-2"></i>Dr. {{ current_user.name }}
+                        </span>
+                    </div>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Patient Search Section -->
+                {% if not patient %}
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card card-hover">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-search me-2"></i>Search Patient
+                                    </h5>
+                                    <form method="POST" action="{{ url_for('search_patient') }}">
+                                        <div class="input-group mb-3">
+                                            <input type="tel" class="form-control" name="phone_number" placeholder="Enter patient's phone number" required>
+                                            <button class="btn btn-primary" type="submit">
+                                                <i class="fas fa-search me-2"></i>Search
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Patient Information and Records -->
+                {% if patient %}
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card patient-info-card">
+                                <div class="card-body">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-8">
+                                            <h5 class="card-title mb-3">
+                                                <i class="fas fa-user me-2"></i>Patient Information
+                                            </h5>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <p><strong>Name:</strong> {{ patient.name }}</p>
+                                                    <p><strong>Phone:</strong> {{ patient.phone_number }}</p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p><strong>Blood Group:</strong> {{ patient.blood_group or 'Not specified' }}</p>
+                                                    <p><strong>Allergies:</strong> {{ patient.allergies or 'None recorded' }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 text-end">
+                                            <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-outline-secondary">
+                                                <i class="fas fa-arrow-left me-2"></i>Search Another Patient
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add New Medical Record Form -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card card-hover">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-plus-circle me-2"></i>Add New Medical Record
+                                    </h5>
+                                    <form method="POST" action="{{ url_for('add_record', patient_id=patient.id) }}">
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label for="diagnosis" class="form-label">Diagnosis *</label>
+                                                <textarea class="form-control" id="diagnosis" name="diagnosis" rows="3" required placeholder="Enter diagnosis details..."></textarea>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="prescription" class="form-label">Prescription</label>
+                                                <textarea class="form-control" id="prescription" name="prescription" rows="3" placeholder="Enter prescription details..."></textarea>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="clinical_notes" class="form-label">Clinical Notes</label>
+                                                <textarea class="form-control" id="clinical_notes" name="clinical_notes" rows="3" placeholder="Enter clinical notes..."></textarea>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Save Medical Record
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical History -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-history me-2"></i>Medical History
+                                    </h5>
+                                    {% if medical_records %}
+                                        {% for record in medical_records %}
+                                            <div class="timeline-item">
+                                                <div class="timeline-date">
+                                                    <i class="fas fa-calendar me-2"></i>{{ record.date.strftime('%B %d, %Y at %I:%M %p') }}
+                                                </div>
+                                                <h6 class="mb-2">Diagnosis</h6>
+                                                <p class="text-muted">{{ record.diagnosis }}</p>
+                                                
+                                                {% if record.prescription %}
+                                                    <h6 class="mb-2 mt-3">Prescription</h6>
+                                                    <p class="text-muted">{{ record.prescription }}</p>
+                                                {% endif %}
+                                                
+                                                {% if record.clinical_notes %}
+                                                    <h6 class="mb-2 mt-3">Clinical Notes</h6>
+                                                    <p class="text-muted">{{ record.clinical_notes }}</p>
+                                                {% endif %}
+                                                
+                                                <hr class="my-3">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-user-md me-1"></i>Dr. {{ record.doctor.name }}
+                                                </small>
+                                            </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        <div class="text-center py-4">
+                                            <i class="fas fa-file-medical fa-3x text-muted mb-3"></i>
+                                            <p class="text-muted">No medical records found for this patient.</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
